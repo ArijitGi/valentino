@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Pihu ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: Arial, sans-serif;
+}
+
+body{
+overflow:hidden;
+}
+
+/* Common Screen */
+.screen{
+position:absolute;
+width:100%;
+height:100vh;
+top:0;
+left:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+transition:0.5s ease;
+padding:20px;
+}
+
+.active{
+left:0;
+}
+
+/* Screen 1 */
+#screen1{
+background:#8B0000;
+color:white;
+}
+
+.btn{
+padding:15px 25px;
+background:white;
+color:#8B0000;
+border:none;
+border-radius:30px;
+font-size:18px;
+}
+
+/* Screen 2 */
+#screen2{
+background:white;
+color:black;
+overflow:auto;
+}
+
+.letter{
+max-width:400px;
+line-height:1.7;
+font-size:16px;
+}
+
+.nextBtn{
+margin-top:20px;
+padding:12px 20px;
+background:#8B0000;
+color:white;
+border:none;
+border-radius:25px;
+font-size:16px;
+}
+
+/* Screen 3 */
+#screen3{
+background:#fff0f5;
+}
+
+#photo{
+width:80%;
+max-width:320px;
+border-radius:15px;
+margin-bottom:15px;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+.celebrate{
+padding:12px 20px;
+background:red;
+color:white;
+border:none;
+border-radius:25px;
+font-size:16px;
+margin-top:15px;
+}
+
+.blastText{
+margin-top:15px;
+font-size:22px;
+color:red;
+display:none;
+font-weight:bold;
+}
+
+canvas{
+position:absolute;
+top:0;
+left:0;
+pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div id="screen1" class="screen active">
+<button class="btn">You're my forever Valentine ❤️</button>
+<p style="margin-top:20px;">⬅️Swipe Left</p>
+</div>
+
+<!-- SCREEN 2 -->
+<div id="screen2" class="screen">
+<div class="letter" style="text-align:left; line-height : 1.5;  font-size : 15px;">
+Hey Techie ❤️,</b><b><br>
+
+From the very first moment you entered my life, everything started feeling brighter, calmer, and more meaningful. You didn’t just become a part of my days — you became the best part of them.
+As a developer, I spend my life fixing bugs and building apps… but with you, there is nothing to fix. You are perfectly designed, beautifully structured, and flawlessly implemented by destiny itself. Even the cleanest code in the world can’t compete with the perfection of your smile.
+You are my peace after a long day, my motivation when I feel tired, and my happiness in the smallest moments. Every laugh of yours feels like a reward. Every conversation feels like home.
+I promise to stand beside you through every version update of life — the stable releases and even the unexpected crashes. I choose you today, tomorrow, and in every lifetime that follows.
+
+Happy Valentine’s Day, my love ❤️<br><br>
+
+— Mr. Banerjee
+</div>
+
+
+<button class="nextBtn" onclick="showScreen(3)">
+Go to Our Memory ❤️
+</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div id="screen3" class="screen">
+<img id="photo" src="https://i.ibb.co/p9gDMRs/IMG-20260125-WA0018.jpg">
+
+<div class="blastText" id="blastText">
+Happy Valentine's Day My Love ❤️
+</div>
+
+<button class="celebrate" onclick="celebrate()">Tap to Celebrate 🎉</button>
+
+<canvas id="confetti"></canvas>
+</div>
+
+<audio id="sound" preload="auto">
+  <source src="https://assets.mixkit.co/sfx/preview/mixkit-happy-pop-2052.mp3" type="audio/mpeg">
+</audio>
+
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+let startX=0;
+let current=1;
+
+/* Swipe ONLY for Screen 1 */
+document.addEventListener("touchstart",function(e){
+if(current !== 1) return;
+startX=e.touches[0].clientX;
+});
+
+document.addEventListener("touchend",function(e){
+if(current !== 1) return;
+
+let endX=e.changedTouches[0].clientX;
+let diffX=endX-startX;
+
+if(diffX>70){
+showScreen(2);
+}
+});
+
+function showScreen(num){
+document.getElementById("screen"+current).classList.remove("active");
+document.getElementById("screen"+num).classList.add("active");
+current=num;
+}
+
+function celebrate(){
+document.getElementById("blastText").style.display="block";
+document.getElementById("sound").play();
+
+confetti({
+particleCount:400,
+spread:150,
+origin:{y:0.6}
+});
+}
+</script>
+
+</body>
+</html>
